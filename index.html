@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="ja"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="my-closet-app" content="4">
+<meta name="theme-color" content="#234d40"><meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="My クローゼット"><title>My クローゼット</title>
+<link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="icon.png"><link rel="manifest" href="manifest.webmanifest">
+<style>
+:root{color-scheme:light;--green:#234d40;--ink:#20392f;--muted:#68786e;--bg:#f4f6f3;--white:#fff;--line:#dce4dc;--soft:#e7efe8;--red:#a93e42;--gold:#8d6528}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Yu Gothic",sans-serif;font-size:16px}button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer;touch-action:manipulation}button:disabled{opacity:.5;cursor:default}input,select,textarea{width:100%;border:1px solid var(--line);border-radius:10px;padding:12px;background:white;min-width:0}select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath d='m4 6 4 4 4-4' fill='none' stroke='%2368786e' stroke-width='1.7' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;padding-right:33px}textarea{resize:vertical;min-height:82px}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #9cc5a8;outline-offset:2px}.wrap{max-width:800px;margin:0 auto;padding:20px 16px 100px}header{background:var(--green);color:white;padding:calc(19px + env(safe-area-inset-top)) 18px 21px}header .inside{max-width:768px;margin:auto;display:flex;align-items:center;gap:12px}header h1{font-size:24px;margin:0;letter-spacing:.035em}header p{font-size:13px;margin:4px 0 0;color:#dce9df}.brandmark{width:44px;height:44px;flex:none;border-radius:13px;background:#ffffff19;display:grid;place-items:center}header .settings{margin-left:auto;background:none;border:1px solid #ffffff47;border-radius:10px;padding:10px;color:white;font-size:14px}.overview{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid var(--line);background:white;border-radius:15px;overflow:hidden;margin:0 0 20px}.metric{text-align:center;padding:13px 3px;min-width:0}.metric+.metric{border-left:1px solid var(--line)}.metric strong{font-size:23px;display:block;line-height:1.2;font-variant-numeric:tabular-nums}.metric span{font-size:13px;color:var(--muted)}.sectionhead{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 12px}.sectionhead h2{font-size:21px;margin:0}.primary,.secondary,.danger,.ghost{border:0;border-radius:12px;padding:11px 15px;font-weight:650;min-height:44px}.primary{background:var(--green);color:white}.secondary{background:var(--soft);color:var(--green)}.ghost{background:white;border:1px solid var(--line)}.danger{color:var(--red);background:#fbecec}.filters{background:white;border:1px solid var(--line);border-radius:14px;padding:12px;display:grid;gap:9px;margin-bottom:16px}.search{position:relative}.search input{padding-left:38px}.search svg{position:absolute;left:12px;top:14px;pointer-events:none}.filterrow{display:grid;grid-template-columns:1fr 1fr;gap:8px}.filterrow select{font-size:14px;padding:10px 30px 10px 10px}.chips{display:flex;flex-wrap:wrap;gap:7px}.chip{border:1px solid var(--line);background:white;padding:8px 12px;border-radius:100px;font-size:14px;white-space:nowrap}.chip.active{color:white;background:var(--green);border-color:var(--green)}.results{font-size:13px;color:var(--muted);margin:8px 0 14px}.group-title{display:flex;align-items:center;gap:8px;font-size:16px;margin:20px 0 10px}.group-title span{font-size:13px;font-weight:400;color:var(--muted)}.items{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.item{display:flex;flex-direction:column;text-align:left;border:1px solid var(--line);background:white;border-radius:15px;padding:0;overflow:hidden;min-width:0;box-shadow:0 1px 3px #20392f08}.item-photo{width:100%;aspect-ratio:1.22;background:#e8eee8;display:grid;place-items:center;overflow:hidden;color:#9cae9f;position:relative}.item-photo img{width:100%;height:100%;object-fit:contain}.item-body{padding:11px;display:flex;flex-direction:column;gap:6px;width:100%;min-width:0}.item-name{font-size:16px;font-weight:700;overflow-wrap:anywhere}.metadata{font-size:13px;color:var(--muted);overflow-wrap:anywhere}.badge{display:inline-block;font-size:12px;font-weight:700;border-radius:6px;padding:4px 7px;line-height:1.3;white-space:nowrap}.fit-good{background:#e0f0e4;color:#28613b}.fit-large{background:#e9edf9;color:#435e91}.fit-small{background:#fff0dc;color:#8d6528}.fit-none{background:#eee;color:#676767}.item-top{display:flex;align-items:center;justify-content:space-between;gap:5px}.size{font-weight:700;font-size:14px}.item-dims{font-size:12px;color:var(--muted);border-top:1px solid var(--line);padding-top:7px}.empty{text-align:center;padding:38px 16px;background:white;border:1px dashed #c6d6c8;border-radius:17px;color:var(--muted)}.empty svg{color:#91a996}.empty h3{color:var(--ink);margin:12px 0 8px;font-size:18px}.empty p{font-size:14px;line-height:1.7;margin:0 0 19px}.bottom{position:sticky;bottom:0;background:#f4f6f3ee;border-top:1px solid var(--line);padding:10px 0 calc(12px + env(safe-area-inset-bottom));backdrop-filter:blur(12px);display:flex;gap:9px}.bottom>*{flex:1}.editor{max-width:800px;margin:auto;padding:16px 16px 24px}.editorhead{display:flex;gap:10px;align-items:center;margin-bottom:16px}.editorhead h2{font-size:21px;margin:0}.panel{background:white;border:1px solid var(--line);border-radius:15px;padding:15px;margin:0 0 12px}.panel h3{font-size:16px;margin:0 0 12px}.field{display:grid;gap:6px;margin-bottom:13px}.field:last-child{margin-bottom:0}label,.fieldlabel{font-weight:650;font-size:14px}.field small,.help{color:var(--muted);font-size:12px;line-height:1.5}.twocol{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.namegrid{display:grid;grid-template-columns:1fr 90px;gap:10px}.photo-pane{display:grid;grid-template-columns:minmax(105px, .85fr) minmax(0,1.15fr);gap:14px;align-items:start}.photo-display{display:grid;place-items:center;aspect-ratio:3/4;border:1px dashed #aabeb0;border-radius:12px;overflow:hidden;background:#eef3ee;color:#91a996}.photo-display img{width:100%;height:100%;object-fit:contain}.photo-actions{display:flex;gap:5px;flex-wrap:wrap;margin-top:8px}.photo-actions button{font-size:13px;padding:8px 10px;min-height:38px}.fitselect{display:grid;grid-template-columns:1fr;gap:7px}.fitselect label{display:flex;align-items:center;gap:8px;cursor:pointer;border:1px solid var(--line);border-radius:9px;padding:9px 10px}.fitselect label:has(input:checked){background:var(--soft);border-color:#86ae91}.fitselect input{width:auto;accent-color:var(--green);margin:0}.measure-table{width:100%;border-collapse:collapse;table-layout:fixed}.measure-table th{text-align:center;color:var(--muted);font-weight:600;font-size:13px;padding:5px 3px}.measure-table td{padding:4px 3px}.measure-table td:first-child{font-size:13px;font-weight:650;width:24%}.measure-table input{padding:10px 8px;text-align:center;font-variant-numeric:tabular-nums}.measure-table th:first-child{width:24%;text-align:left}.notice{padding:11px;border-radius:10px;background:#f7ead8;color:#79551f;font-size:13px;line-height:1.5}.dialog{border:0;border-radius:18px;padding:20px;width:calc(100% - 32px);max-width:460px;color:var(--ink);box-shadow:0 20px 90px #0003}.dialog::backdrop{background:#152820aa}.dialog h2{font-size:21px;margin:0 0 10px}.dialog p{font-size:14px;line-height:1.65;color:var(--muted)}.dialog .actions{display:flex;gap:8px;flex-wrap:wrap}.dialog .actions button{flex:1}.photo-modal{padding:12px;max-width:720px;background:#fff}.photo-modal img{width:100%;max-height:75vh;object-fit:contain;display:block}.photo-modal button{display:block;margin:8px auto 0}.toast{position:fixed;bottom:calc(18px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);z-index:10;background:#20392f;color:white;padding:12px 18px;border-radius:12px;font-size:14px;width:max-content;max-width:90vw;box-shadow:0 5px 20px #0003}.hidden,[hidden]{display:none!important}@media(min-width:650px){.items{grid-template-columns:repeat(3,minmax(0,1fr))}.editor{padding:22px 16px}.photo-pane{grid-template-columns:200px 1fr}.fitselect{grid-template-columns:repeat(2,1fr)}.photo-display{aspect-ratio:1}}@media(max-width:350px){.wrap,.editor{padding-left:10px;padding-right:10px}.items{gap:8px}.item-body{padding:8px}.photo-pane{gap:9px}.metric span{font-size:11px}}
+.app-status{margin:0 auto;padding:9px 16px;background:var(--soft);color:var(--green);font-size:.875rem;text-align:center}
+.install-guide{padding-left:1.5em;margin:0 0 14px;font-size:.9375rem;line-height:1.65}
+.install-guide li+li{margin-top:4px}
+#offlineStatus{margin-bottom:0}
+</style></head>
+<body>
+<header><div class="inside"><div class="brandmark"><svg width="28" height="28" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13c0-4 3-7 7-7s7 3 7 7c0 5-8 6-8 11L4 36c-2 2 0 5 3 5h34c3 0 5-3 3-5L24 24"/></svg></div><div><h1>My クローゼット</h1><p>持っている服を、きちんと把握。</p></div><button class="settings" id="settingsBtn" aria-label="データ管理">設定</button></div></header>
+<p id="connectionStatus" class="app-status hidden" role="status">オフラインです。この端末の服を表示・編集できます。</p>
+<main id="listPage" class="wrap">
+<div class="overview" aria-label="登録状況"><div class="metric"><strong id="total">0</strong><span>全アイテム</span></div><div class="metric"><strong id="good">0</strong><span>ちょうど</span></div><div class="metric"><strong id="large">0</strong><span>大きい</span></div><div class="metric"><strong id="small">0</strong><span>小さい</span></div></div>
+<div class="sectionhead"><h2>服の一覧</h2><button class="primary" id="newBtn">＋ 服を登録</button></div>
+<div class="filters"><div class="search"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#68786e" stroke-width="2"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><input id="search" type="search" aria-label="服を検索" placeholder="商品名・ブランド・保管場所で検索"></div><div class="chips" id="categories" aria-label="ジャンル絞り込み"></div><div class="filterrow"><select id="fitFilter" aria-label="サイズ感で絞り込み"><option value="">すべてのサイズ感</option><option value="good">ちょうど</option><option value="large">大きい</option><option value="small">小さい</option><option value="none">未評価</option></select><select id="sort" aria-label="並び替え"><option value="new">登録が新しい順</option><option value="name">商品名順</option><option value="width">実測の身幅が大きい順</option><option value="length">実測の着丈が短い順</option></select></div></div>
+<div id="results" class="results"></div><div id="list"></div>
+</main>
+<main id="editorPage" class="editor hidden"><div class="editorhead"><button id="backBtn" type="button" class="ghost">← 一覧</button><h2 id="editorTitle">服を登録</h2></div>
+<form id="form">
+<section class="panel"><div class="namegrid"><div class="field"><label for="product">商品名 *</label><input id="product" required maxlength="120" placeholder="例：オックスフォードシャツ"></div><div class="field"><label for="size">サイズ</label><input id="size" maxlength="30" placeholder="3XL"></div></div><div class="twocol"><div class="field"><label for="brand">ブランド</label><input id="brand" maxlength="80" placeholder="GLOBAL WORK"></div><div class="field"><label for="category">ジャンル</label><select id="category"></select></div></div>
+<div class="photo-pane"><div><button id="photoPreview" class="photo-display" type="button" aria-label="写真を拡大"><svg width="46" height="46" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2"><path d="m16 7-11 7 6 10 7-4v20h12V20l7 4 6-10-11-7c-2 5-14 5-16 0Z"/></svg></button><input id="photoInput" type="file" accept="image/*" hidden><div class="photo-actions"><button class="secondary" id="photoBtn" type="button">写真を選ぶ</button><button id="removePhoto" class="ghost hidden" type="button">削除</button></div><small class="help">写真をタップで拡大</small></div><div><p class="fieldlabel" style="margin:0 0 9px">現在のサイズ感</p><div class="fitselect"><label><input type="radio" name="fit" value="good">ちょうど</label><label><input type="radio" name="fit" value="large">大きい</label><label><input type="radio" name="fit" value="small">小さい</label><label><input type="radio" name="fit" value="none" checked>未評価</label></div></div></div>
+</section>
+<section class="panel"><h3>サイズ比較 <span class="help">（cm）</span></h3><table class="measure-table"><thead><tr><th>部位</th><th>サイト記載</th><th>実際の測定</th></tr></thead><tbody id="measureRows"></tbody></table><p class="help" style="margin-bottom:0">わかる項目だけ入力してください。ジャンルに合わせて計測項目が変わります。</p></section>
+<section class="panel"><div class="field"><label for="location">保管場所</label><input id="location" maxlength="120" placeholder="例：自宅・クローゼット右側"></div><div class="field"><label for="comment">一言コメント</label><textarea id="comment" maxlength="800" placeholder="前を閉めると少し張る、着丈が理想的など"></textarea></div></section>
+<div class="bottom"><button class="danger hidden" type="button" id="deleteBtn">削除</button><button class="primary" id="saveBtn" type="submit">保存する</button></div>
+</form></main>
+<dialog id="settingsDialog" class="dialog"><h2>アプリとデータ管理</h2><p>登録内容と写真は、今開いているアプリ内に保存されます。端末の変更やデータ消去に備え、iCloud Driveへバックアップできます。</p><section class="panel" style="margin-top:16px"><h3>iCloud Drive に保存</h3><p class="help">① 下のボタンをタップ<br>② 共有メニューで「ファイルに保存」を選択<br>③ iCloud Drive 内の好きなフォルダに保存</p><button class="primary" id="exportBtn" style="width:100%">iCloud にバックアップ</button><button class="ghost" id="downloadBtn" style="width:100%;margin-top:8px">ファイルをダウンロード</button><p class="help" style="margin-bottom:0">共有が使えない場合はダウンロードし、「ファイル」アプリで iCloud Drive へ移動してください。自動同期ではありません。</p></section><section class="panel"><h3>バックアップから復元</h3><p class="help">iCloud Drive または端末内のバックアップ（JSON）を選択。既存の服は残し、同じIDの服だけ上書きします。</p><button class="secondary" id="importBtn" style="width:100%">iCloud・ファイルから復元</button><input type="file" id="importFile" accept=".json,application/json" hidden></section><section class="panel"><h3>ホーム画面とオフライン</h3>
+<div id="installGuide">
+<ol class="install-guide">
+<li>iPhoneのSafariでこのページを開いて、共有ボタンをタップします。</li>
+<li>「ホーム画面に追加」を選び、「ウェブアプリとして開く」が表示されたらオンにして追加します。</li>
+<li>Safariに登録済みの服がある場合は、先にバックアップし、ホーム画面版の一覧が空なら「復元」から読み込みます。</li>
+</ol>
+<button type="button" class="secondary hidden" id="installBtn">アプリをインストール</button>
+</div>
+<p class="help" id="offlineStatus" aria-live="polite">オフラインの準備を確認しています。</p>
+</section><button class="ghost" id="closeSettings" style="width:100%">閉じる</button></dialog>
+<dialog id="photoDialog" class="dialog photo-modal"><img id="fullPhoto" alt="登録した服の写真"><button class="ghost" id="closePhoto">閉じる</button></dialog>
+<div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const CATEGORIES=['シャツ','Tシャツ・カットソー','ポロシャツ','ニット・セーター','スウェット・パーカー','ジャケット','アウター・コート','パンツ','その他'];
+const FIT={good:'ちょうど',large:'大きい',small:'小さい',none:'未評価'};
+const FIELDS={width:'身幅',length:'着丈',shoulder:'肩幅',sleeve:'袖丈',waist:'ウエスト',rise:'股上',inseam:'股下',thigh:'わたり幅',hem:'裾幅',hip:'ヒップ'};
+const TOP=['width','length','shoulder','sleeve'];
+const BOTTOM=['waist','rise','inseam','thigh','hem','hip'];
+const fieldsFor=cat=>cat==='パンツ'?BOTTOM:cat==='その他'?[...TOP,...BOTTOM]:TOP;
+const shirt='<svg width="45" height="45" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2"><path d="m16 7-11 7 6 10 7-4v20h12V20l7 4 6-10-11-7c-2 5-14 5-16 0Z"/></svg>';
+let items=[], activeCategory='', editing=null, photo='', measurements={}, photoLoading=false, db, toastTimer;
+function toast(s){$('toast').textContent=s;$('toast').classList.remove('hidden');clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').classList.add('hidden'),3500)}
+function idb(){return new Promise((res,rej)=>{const q=indexedDB.open('my-closet-v1',1);q.onupgradeneeded=()=>q.result.createObjectStore('clothes',{keyPath:'id'});q.onsuccess=()=>res(q.result);q.onerror=()=>rej(q.error)})}
+function action(mode,fn){return new Promise((res,rej)=>{const tx=db.transaction('clothes',mode),st=tx.objectStore('clothes'),r=fn(st);tx.oncomplete=()=>res(r?.result);tx.onerror=()=>rej(tx.error);tx.onabort=()=>rej(tx.error)})}
+async function reload(){items=await action('readonly',st=>st.getAll());renderList()}
+const node=(tag,cls,txt)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(txt!=null)n.textContent=txt;return n};
+function renderList(){
+$('total').textContent=items.length;for(const k of ['good','large','small'])$(k).textContent=items.filter(x=>x.fit===k).length;
+$('categories').replaceChildren();for(const cat of ['',...CATEGORIES]){const b=node('button','chip'+(activeCategory===cat?' active':''),cat||'すべて');b.type='button';b.setAttribute('aria-pressed',activeCategory===cat);b.onclick=()=>{activeCategory=cat;renderList()};$('categories').append(b)}
+let query=$('search').value.trim().toLowerCase(), fit=$('fitFilter').value, sort=$('sort').value;
+let filtered=items.filter(x=>(!activeCategory||x.category===activeCategory)&&(!fit||x.fit===fit)&&(!query||[x.product,x.brand,x.size,x.location,x.comment].join(' ').toLowerCase().includes(query)));
+let val=(x,k)=>{const v=x.measurements?.[k]?.actual;return v!==''&&v!=null&&Number.isFinite(Number(v))?Number(v):null};
+filtered.sort((a,b)=>{if(sort==='name')return a.product.localeCompare(b.product,'ja');if(sort==='width'||sort==='length'){const k=sort==='width'?'width':'length',av=val(a,k),bv=val(b,k);if(av==null)return bv==null?0:1;if(bv==null)return -1;return sort==='width'?bv-av:av-bv}return b.created-a.created});
+$('results').textContent=filtered.length+' 件'+(filtered.length!==items.length?' / 全 '+items.length+' 件':'');const list=$('list');list.replaceChildren();
+if(!filtered.length){const e=node('section','empty');const art=node('div');art.innerHTML=shirt;e.append(art,node('h3','',items.length?'該当する服がありません':'まだ服が登録されていません'),node('p','',items.length?'検索条件を変更してください。':'写真とサイズを記録して、自分の服を一覧にしましょう。'));const b=node('button','primary',items.length?'絞り込みを解除':'最初の服を登録');b.onclick=()=>{if(items.length){activeCategory='';$('search').value='';$('fitFilter').value='';renderList()}else openEditor()};e.append(b);list.append(e);return}
+for(const cat of activeCategory?[activeCategory]:CATEGORIES){const group=filtered.filter(x=>x.category===cat);if(!group.length)continue;const title=node('h3','group-title',cat);title.append(node('span','',group.length+' 件'));const grid=node('div','items');for(const x of group){const card=node('button','item');card.type='button';card.onclick=()=>openEditor(x);const ph=node('div','item-photo');if(x.photo){const im=node('img');im.loading='lazy';im.decoding='async';im.src=x.photo;im.alt=x.product;ph.append(im)}else ph.innerHTML=shirt;const body=node('div','item-body');const top=node('div','item-top');top.append(node('span','size',x.size||'サイズ未入力'),node('span','badge fit-'+x.fit,FIT[x.fit]||FIT.none));body.append(top,node('div','item-name',x.product));if(x.brand)body.append(node('div','metadata',x.brand));if(x.location)body.append(node('div','metadata','保管：'+x.location));const fields=x.category==='パンツ'?['waist','inseam']:['width','length'];const dims=fields.filter(k=>val(x,k)!=null).map(k=>FIELDS[k]+' '+val(x,k)+'cm');if(dims.length)body.append(node('div','item-dims',dims.join(' / ')));card.append(ph,body);grid.append(card)}list.append(title,grid)}}
+function renderMeasurements(){const t=$('measureRows');t.replaceChildren();for(const k of fieldsFor($('category').value)){const r=node('tr'),label=node('td','',FIELDS[k]);r.append(label);for(const type of ['site','actual']){const cell=node('td'),input=node('input');input.type='number';input.inputMode='decimal';input.min='0';input.max='300';input.step='0.1';input.placeholder='—';input.value=measurements[k]?.[type]??'';input.setAttribute('aria-label',FIELDS[k]+' '+(type==='site'?'サイト記載':'実測'));input.oninput=()=>{measurements[k]??={};measurements[k][type]=input.value};cell.append(input);r.append(cell)}t.append(r)}}
+function renderPhoto(){$('photoPreview').replaceChildren();if(photo){let img=node('img');img.src=photo;img.alt='服の写真';$('photoPreview').append(img)}else $('photoPreview').innerHTML=shirt;$('removePhoto').classList.toggle('hidden',!photo)}
+function openEditor(x=null){editing=x;photo=x?.photo||'';measurements=JSON.parse(JSON.stringify(x?.measurements||{}));$('form').reset();for(const k of ['product','size','brand','location','comment'])$(k).value=x?.[k]||'';$('category').value=x?.category||(activeCategory||CATEGORIES[0]);document.querySelector('input[name="fit"][value="'+(x?.fit||'none')+'"]').checked=true;$('editorTitle').textContent=x?'服の詳細・編集':'服を登録';$('deleteBtn').classList.toggle('hidden',!x);$('listPage').classList.add('hidden');$('editorPage').classList.remove('hidden');renderPhoto();renderMeasurements();window.scrollTo(0,0)}
+function closeEditor(){$('editorPage').classList.add('hidden');$('listPage').classList.remove('hidden');editing=null;window.scrollTo(0,0)}
+function compress(file){return new Promise((res,rej)=>{let url=URL.createObjectURL(file),im=new Image();im.onload=()=>{try{const scale=Math.min(1,1200/Math.max(im.naturalWidth,im.naturalHeight)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(im.naturalWidth*scale));c.height=Math.max(1,Math.round(im.naturalHeight*scale));const ctx=c.getContext('2d');ctx.fillStyle='#ffffff';ctx.fillRect(0,0,c.width,c.height);ctx.drawImage(im,0,0,c.width,c.height);res(c.toDataURL('image/jpeg',.84))}catch(e){rej(e)}finally{URL.revokeObjectURL(url)}};im.onerror=()=>{URL.revokeObjectURL(url);rej(new Error('image'))};im.src=url})}
+$('photoBtn').onclick=()=>$('photoInput').click();$('photoPreview').onclick=()=>{if(photo){$('fullPhoto').src=photo;$('photoDialog').showModal()}else $('photoInput').click()};$('closePhoto').onclick=()=>$('photoDialog').close();$('removePhoto').onclick=()=>{photo='';renderPhoto()};$('photoInput').onchange=async()=>{const file=$('photoInput').files[0];$('photoInput').value='';if(!file)return;photoLoading=true;$('saveBtn').disabled=true;$('backBtn').disabled=true;try{photo=await compress(file);renderPhoto()}catch{toast('写真を読み込めませんでした。JPEGまたはPNGをお試しください。')}finally{photoLoading=false;$('saveBtn').disabled=false;$('backBtn').disabled=false}};
+$('category').onchange=renderMeasurements;$('newBtn').onclick=()=>openEditor();$('backBtn').onclick=closeEditor;
+for(const cat of CATEGORIES)$('category').add(new Option(cat,cat));for(const key of ['search','sort','fitFilter'])$(key).addEventListener(key==='search'?'input':'change',renderList);
+$('form').onsubmit=async e=>{e.preventDefault();if(photoLoading)return;const btn=$('saveBtn');btn.disabled=true;try{const product=$('product').value.trim();if(!product){toast('商品名を入力してください');return}const x={id:editing?.id||crypto.randomUUID(),created:editing?.created||Date.now(),updated:Date.now(),photo,measurements,fit:document.querySelector('input[name=fit]:checked').value,category:$('category').value};for(const k of ['product','size','brand','location','comment'])x[k]=$(k).value.trim();await action('readwrite',st=>st.put(x));await reload();closeEditor();toast('保存しました')}catch{toast('保存できませんでした。空き容量やブラウザ設定をご確認ください。')}finally{btn.disabled=false}};
+$('deleteBtn').onclick=async()=>{if(!editing||!confirm('この服を削除しますか？'))return;try{await action('readwrite',st=>st.delete(editing.id));await reload();closeEditor();toast('削除しました')}catch{toast('削除できませんでした')}};
+$('settingsBtn').onclick=()=>$('settingsDialog').showModal();$('closeSettings').onclick=()=>$('settingsDialog').close();
+function backupFile(){
+const now=new Date(),pad=n=>String(n).padStart(2,'0'),stamp=now.getFullYear()+'-'+pad(now.getMonth()+1)+'-'+pad(now.getDate())+'_'+pad(now.getHours())+pad(now.getMinutes())+pad(now.getSeconds());
+return new File([JSON.stringify({version:1,items},null,2)],'my-closet-backup-'+stamp+'.json',{type:'application/json'});
+}
+function downloadBackup(file){const url=URL.createObjectURL(file),a=node('a');a.href=url;a.download=file.name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),10000);toast('ファイルを作成しました。保存先を確認してください。')}
+$('downloadBtn').onclick=()=>{try{downloadBackup(backupFile())}catch{toast('バックアップを作成できませんでした')}};
+$('exportBtn').onclick=async()=>{try{
+const file=backupFile();
+if(typeof navigator.share==='function'&&typeof navigator.canShare==='function'&&navigator.canShare({files:[file]})){
+try{await navigator.share({files:[file]});toast('共有メニューで選んだ保存先を確認してください。')}catch(e){if(e?.name!=='AbortError')toast('共有できませんでした。「ファイルをダウンロード」をお試しください。')}
+}else{downloadBackup(file);toast('共有に非対応のためダウンロードしました。iCloud Drive へ移動してください。')}
+}catch{toast('バックアップを作成できませんでした')}};
+$('importBtn').onclick=()=>$('importFile').click();
+function validated(x){if(!x||typeof x.id!=='string'||!x.id||typeof x.product!=='string'||!x.product.trim()||!CATEGORIES.includes(x.category))throw Error('invalid');const y={id:x.id,category:x.category,fit:Object.hasOwn(FIT,x.fit)?x.fit:'none',created:Number.isFinite(x.created)?x.created:Date.now(),updated:Number.isFinite(x.updated)?x.updated:Date.now(),photo:typeof x.photo==='string'&&/^data:image\/(jpeg|png|webp);base64,/i.test(x.photo)?x.photo:'',measurements:{}};for(const k of ['product','size','brand','location','comment'])y[k]=typeof x[k]==='string'?x[k]:'';for(const k of Object.keys(FIELDS)){const m=x.measurements?.[k];if(m){y.measurements[k]={};for(const type of ['site','actual'])if(m[type]!=null&&m[type]!==''&&Number.isFinite(Number(m[type]))&&Number(m[type])>=0&&Number(m[type])<=300)y.measurements[k][type]=String(Number(m[type]))}}return y}
+$('importFile').onchange=async()=>{const file=$('importFile').files[0];$('importFile').value='';if(!file)return;try{const obj=JSON.parse(await file.text());if(obj.version!==1||!Array.isArray(obj.items)||obj.items.length>10000)throw Error('invalid');const rows=obj.items.map(validated);if(!confirm(rows.length+' 件を復元しますか？ 同じIDの服は上書きされます。'))return;await action('readwrite',st=>{for(const row of rows)st.put(row)});await reload();$('settingsDialog').close();toast('復元しました')}catch{toast('復元できませんでした。バックアップファイルをご確認ください。')}};
+(async()=>{try{db=await idb();await reload()}catch{renderList();$('newBtn').disabled=true;const notice=node('p','notice','データ保存機能を利用できません。このブラウザの設定をご確認ください。');$('listPage').prepend(notice);toast('保存機能を初期化できませんでした')}})();
+</script>
+<script>
+'use strict';
+{
+  const connectionStatus = document.getElementById('connectionStatus');
+  const offlineStatus = document.getElementById('offlineStatus');
+  const installButton = document.getElementById('installBtn');
+
+  function showConnectionStatus() {
+    connectionStatus.classList.toggle('hidden', navigator.onLine);
+  }
+
+  const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+  document.getElementById('installGuide').classList.toggle('hidden', standalone);
+
+  let installPrompt;
+  window.addEventListener('beforeinstallprompt', event => {
+    event.preventDefault();
+    installPrompt = event;
+    installButton.classList.remove('hidden');
+  });
+
+  installButton.addEventListener('click', async () => {
+    if (!installPrompt) return;
+    await installPrompt.prompt();
+    installPrompt = null;
+    installButton.classList.add('hidden');
+  });
+
+  window.addEventListener('appinstalled', () => {
+    installButton.classList.add('hidden');
+  });
+  window.addEventListener('online', showConnectionStatus);
+  window.addEventListener('offline', showConnectionStatus);
+  showConnectionStatus();
+
+  const ready = () => {
+    offlineStatus.textContent = '準備完了。通信圏外でも開いて、服の登録や編集ができます。';
+  };
+  const unavailable = () => {
+    offlineStatus.textContent = '初回は通信できる状態で、この画面を開いてください。';
+  };
+
+  if ('serviceWorker' in navigator) {
+    const preparation = setTimeout(unavailable, 8000);
+    navigator.serviceWorker.ready.then(() => {
+      clearTimeout(preparation);
+      ready();
+    });
+    navigator.serviceWorker.register('./sw.js?version=4').then(registration => {
+      if (registration.active) ready();
+      const monitor = worker => worker?.addEventListener('statechange', () => {
+        if (worker.state === 'activated') ready();
+        if (worker.state === 'redundant' && !registration.active) unavailable();
+      });
+      monitor(registration.installing);
+      registration.addEventListener('updatefound', () => monitor(registration.installing));
+    }).catch(() => {
+      clearTimeout(preparation);
+      unavailable();
+    });
+  } else {
+    unavailable();
+  }
+}
+</script></body></html>
